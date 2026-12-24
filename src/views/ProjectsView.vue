@@ -7,18 +7,20 @@ const projects = [
   {
     number: '01',
     name: 'Agency Landing Page',
-    description: 'A clean, conversion-focused landing page for a creative agency, built to look great on every screen.',
+    description: 'A bold, dark landing page for a creative agency, with lime accents, smooth sections, and a layout that looks great on every screen.',
     technologies: ['HTML / CSS', 'JavaScript'],
     link: 'https://1alwahsh.github.io/agency-landing/',
+    image: '/project-agency.jpg',
     preview: 'agency-landing',
     color: 'violet',
   },
   {
     number: '02',
     name: 'ClayAI website',
-    description: 'A modern website concept for an AI product, with a bright visual identity and responsive sections.',
+    description: 'A modern, dark-themed multi-page website for an AI product, with a pricing toggle and responsive sections.',
     technologies: ['HTML / CSS', 'JavaScript'],
     link: 'https://1alwahsh.github.io/clayai-website/',
+    image: '/project-clayai.jpg',
     preview: 'clayai',
     color: 'blue',
   },
@@ -27,7 +29,8 @@ const projects = [
     name: 'Admin Dashboard',
     description: 'A Vue-powered dashboard interface for at-a-glance stats, data views, and everyday admin workflows.',
     technologies: ['Vue.js', 'JavaScript', 'HTML / CSS'],
-    link: '',
+    link: 'https://admin-dashboard-lake-xi-83.vercel.app/',
+    image: '/project-dashboard.jpg',
     preview: 'dashboard',
     color: 'green',
   },
@@ -69,14 +72,21 @@ const visibleProjects = computed(() => {
         <div class="project-preview" :class="`preview-${project.color}`">
           <div class="preview-browser">
             <div class="preview-top"><span></span><span></span><span></span><i></i></div>
-            <div v-if="project.preview === 'agency-landing'" class="mini-agency">
-              <div class="mini-agency-nav"><b>studio.</b><span>work　about　contact</span></div>
+            <img
+              v-if="project.image"
+              :src="project.image"
+              :alt="`Screenshot of the ${project.name}`"
+              class="preview-shot"
+              loading="lazy"
+            />
+            <div v-else-if="project.preview === 'agency-landing'" class="mini-agency">
+              <div class="mini-agency-nav"><b>studio.</b><span>work about contact</span></div>
               <div class="mini-agency-hero"><span>WE MAKE<br />GOOD THINGS.</span><i>↗</i></div>
               <div class="mini-agency-bottom"><span>Independent creative agency</span><span>Scroll to explore ↓</span></div>
             </div>
             <div v-else-if="project.preview === 'clayai'" class="mini-clay">
-              <div class="mini-clay-nav"><b>clay<span>ai</span></b><span>Product　About　●</span></div>
-              <div class="mini-clay-copy"><small>INTELLIGENCE, REIMAGINED</small><b>Your ideas,<br />amplified.</b><span>◆　Start creating</span></div>
+              <div class="mini-clay-nav"><b>clay<span>ai</span></b><span>Product About ●</span></div>
+              <div class="mini-clay-copy"><small>INTELLIGENCE, REIMAGINED</small><b>Your ideas,<br />amplified.</b><span>◆ Start creating</span></div>
               <div class="mini-clay-orb"></div>
             </div>
             <div v-else class="mini-dashboard">
@@ -108,3 +118,13 @@ const visibleProjects = computed(() => {
     </div>
   </section>
 </template>
+
+<style scoped>
+.preview-shot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+}
+</style>
